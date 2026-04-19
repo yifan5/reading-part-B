@@ -1,0 +1,284 @@
+/* App.css and general styles */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light; /* 强制浅色模式 */
+  color: #213547;
+  background-color: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: #f8f9fa; /* 更柔和的白色背景 */
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.App {
+  width: 100%;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #343a40;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+select {
+  padding: 0.5em;
+  border-radius: 4px;
+  border: 1px solid #ced4da;
+  background-color: #ffffff;
+  color: #495057;
+}
+
+.selection-info {
+  margin-bottom: 1rem;
+  font-style: italic;
+  color: #6c757d;
+  text-align: center;
+}
+.selection-info p {
+    margin: 0.2rem 0;
+}
+
+/* Question Layout */
+.question-container {
+  display: flex;
+  gap: 1rem;
+  height: 88vh;
+  width: 100%;
+}
+
+.left-panel, .right-panel {
+  flex: 1;
+  padding: 1.5rem;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  overflow-y: auto;
+  text-align: left;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.source-info {
+    font-size: 0.9em;
+    color: #6c757d;
+    margin-bottom: 1em;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 0.5em;
+}
+
+.article-content {
+    line-height: 1.7;
+    font-size: 1.05em;
+    color: #495057;
+    white-space: pre-line; /* 保留换行，方便解析填空后仍保持段落 */
+}
+
+/* NEW Highlight Style */
+.highlighted-number {
+  background-color: #fff3cd; /* 淡黄色 */
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+  font-weight: bold;
+  color: #856404; /* 深黄色字体，对比更清晰 */
+}
+
+
+/* Text Formatting */
+.blank-underline {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    margin: 0 0.1em;
+    color: #adb5bd;
+}
+
+.blank-number {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.long-underline {
+    border-bottom: 1px solid currentColor;
+    display: inline-block;
+    width: 90%; 
+    margin-left: 0.5em;
+}
+
+/* Right Panel Styles */
+.candidate-answers .answer-option {
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background-color: #f8f9fa;
+}
+
+.user-answers {
+    margin-top: 1.5rem;
+    border-top: 1px solid #e9ecef;
+    padding-top: 1.5rem;
+}
+
+.answer-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.answer-row.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+}
+.question-number {
+    font-weight: bold;
+    margin-right: 1rem;
+    font-size: 1.2em;
+}
+
+.question-prompt {
+    margin: 0 0 0.5rem 0;
+}
+
+.options-group {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.options-group button {
+    padding: 0.5em 1em;
+    border: 1px solid #adb5bd;
+    background-color: #f8f9fa;
+    color: #495057;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.options-group button:hover {
+    background-color: #e9ecef;
+}
+
+.options-group button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #e9ecef;
+}
+
+.options-group button.selected {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: #ffffff;
+}
+
+.options-group button.correct {
+    background-color: #28a745; /* Green */
+    color: white;
+    border-color: #28a745;
+}
+
+.options-group button.incorrect {
+    background-color: #dc3545; /* Red */
+    color: white;
+    border-color: #dc3545;
+}
+
+.question-template {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1em;
+    background-color: #e9ecef;
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+.check-btn {
+    margin-top: 2rem;
+    padding: 0.8rem 1.5rem;
+    width: 100%;
+    font-size: 1.1em;
+    cursor: pointer;
+    border-radius: 4px;
+    border: none;
+    background-color: #007bff;
+    color: #ffffff;
+    font-weight: bold;
+}
+.check-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 高亮 */
+.orange-highlight { background-color: #ffefd5; font-weight:bold; }
+.red-highlight { background-color: #ffe6e6; font-weight:bold; }
+
+/* 查看解析按钮 */
+.analysis-toggle {
+  display: inline-block;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  margin-left: 1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #ffebae;
+  background-color: #fff9e6;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.analysis-toggle:hover { background-color: #ffeec2; }
+
+/* 折叠面板 */
+.collapse-section { margin-top: 0.75rem; }
+
+.collapse-header {
+  background-color: #fff9e6; /* 淡黄色 */
+  border: 1px solid #ffebae;
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+}
+.collapse-header:hover {
+  background-color: #ffeec2;
+}
+.collapse-body {
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  border-top: none;
+}
+
+/* Explanation */
+.explanation-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.explanation-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #e9ecef;
+}
