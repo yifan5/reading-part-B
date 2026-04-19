@@ -396,7 +396,10 @@ const Explanation: React.FC<ExplanationProps> = ({ questions, show, originalText
                         </CollapseSection>
                         {
                         (() => {
-                            const processedMatching = (matching || '').replace(/\[([A-G])\]\s*([^\[]+)/g, (_m, letter, txt) => `[${letter}] <strong>${txt.trim()}</strong>`);
+                            const processedMatching = (matching || '').replace(
+                                /\[([A-G])\]\s*([^\[]+)/g,
+                                (_m: string, letter: string, txt: string) => `[${letter}] <strong>${txt.trim()}</strong>`
+                            );
                             return (
                                 <CollapseSection title="选项匹配">
                                     <p dangerouslySetInnerHTML={{ __html: processedMatching }} />
